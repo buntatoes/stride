@@ -1,6 +1,6 @@
 # stride
 
-[![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm--Strict--1.0.0-red.svg)](LICENSE)
+[![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm--Strict--1.0.0-orange.svg)](LICENSE)
 
 Cross-platform ABI and binary struct layout verifier built with **Scala 3** and **F# (.NET)**.
 

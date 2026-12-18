@@ -1,6 +1,6 @@
 # stride
 
-[![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm--Strict--1.0.0-orange.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL_3.0-red.svg)](LICENSE)
 
 Cross-platform ABI and binary struct layout verifier built with **Scala 3** and **F# (.NET)**.
 
@@ -34,3 +34,7 @@ make test
 ./bin/stride svg /tmp/v1.json --record FrameEvent --out /tmp/frame.svg
 ./bin/stride serve /tmp/v1.json --diff /tmp/diff.json --port 8089
 ```
+
+## License
+
+GNU General Public License v3.0 (GPL-3.0) — see [LICENSE](LICENSE).

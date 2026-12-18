@@ -5,7 +5,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 SCALA_BIN="${SCALA:-scala}"
 DOTNET_BIN="${DOTNET:-dotnet}"
-FSHARP_DLL="$ROOT_DIR/fsharp/bin/Release/net11.0/stride-kit.dll"
+FSHARP_DLL="$ROOT_DIR/fsharp/bin/Release/net10.0/stride-kit.dll"
 
 ensure_fsharp() {
   if [ ! -f "$FSHARP_DLL" ]; then

@@ -17,11 +17,11 @@ test-scala:
 
 test-fsharp:
 	$(DOTNET) build fsharp/Stride.fsproj -c Release --nologo
-	$(DOTNET) fsharp/bin/Release/net11.0/stride-kit.dll self-test
+	$(DOTNET) fsharp/bin/Release/net10.0/stride-kit.dll self-test
 
 verify-gcc:
 	$(SCALA) run scala --main-class stride.Main -- inspect examples/v1.h --targets x86_64-sysv --out /tmp/stride_v1.json
-	$(DOTNET) fsharp/bin/Release/net11.0/stride-kit.dll codegen /tmp/stride_v1.json --lang c11 --target x86_64-sysv --out /tmp/stride_v1_asserts.c
+	$(DOTNET) fsharp/bin/Release/net10.0/stride-kit.dll codegen /tmp/stride_v1.json --lang c11 --target x86_64-sysv --out /tmp/stride_v1_asserts.c
 	printf '#include "examples/v1.h"\n' | cat - /tmp/stride_v1_asserts.c > /tmp/stride_gcc_check.c
 	$(CC) -std=c11 -I . -fsyntax-only /tmp/stride_gcc_check.c
 	rm -f /tmp/stride_v1.json /tmp/stride_v1_asserts.c /tmp/stride_gcc_check.c

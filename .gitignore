@@ -1,0 +1,6 @@
+scala/.scala-build/
+scala/.bsp/
+fsharp/bin/
+fsharp/obj/
+*.svg
+*.tmp

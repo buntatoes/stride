@@ -1,0 +1,46 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+SCALA_BIN="${SCALA:-scala}"
+DOTNET_BIN="${DOTNET:-dotnet}"
+FSHARP_DLL="$ROOT_DIR/fsharp/bin/Release/net11.0/stride-kit.dll"
+
+ensure_fsharp() {
+  if [ ! -f "$FSHARP_DLL" ]; then
+    "$DOTNET_BIN" build "$ROOT_DIR/fsharp/Stride.fsproj" -c Release --nologo >/dev/null
+  fi
+}
+
+cmd="${1:-help}"
+if [ $# -gt 0 ]; then
+  shift
+fi
+
+case "$cmd" in
+  inspect|diff|optimize)
+    exec "$SCALA_BIN" run "$ROOT_DIR/scala" --main-class stride.Main -- "$cmd" "$@"
+    ;;
+  decode|codegen|svg|serve|self-test)
+    ensure_fsharp
+    exec "$DOTNET_BIN" "$FSHARP_DLL" "$cmd" "$@"
+    ;;
+  *)
+    cat <<'EOF'
+stride — Cross-platform ABI & binary struct layout verifier
+
+Scala 3 ABI Solver Commands:
+  stride inspect <file.h> [--targets x86_64-sysv,x86_64-msvc,aarch64-aapcs|all] [--out layout.json]
+  stride diff <old.h> <new.h> [--targets ...] [--out diff.json] [--strict]
+  stride optimize <file.h> [--target x86_64-sysv]
+
+F# Binary Validator, Codegen & Web UI Commands:
+  stride decode <layout.json> --record <Name> [--target x86_64-sysv] (--hex <hex> | --bin <file>)
+  stride codegen <layout.json> --lang <c11|rust|fsharp|h> [--target x86_64-sysv] [--out <file>]
+  stride svg <layout.json> --record <Name> [--target x86_64-sysv] --out <file.svg>
+  stride serve <layout.json> [--diff <diff.json>] [--port 8089]
+EOF
+    exit 1
+    ;;
+esac
